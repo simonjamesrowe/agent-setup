@@ -76,6 +76,12 @@ org (the simonrowe.dev monorepo and its satellites). Ignore it in other repos.
   unique, back that assumption with a unique (sparse) index rather than trusting
   callers to maintain it, and add a test that verifies both duplicate rejection
   and valid multi-record operations.
+- **Design indexes to match actual query patterns.** Before adding a compound
+  index, check which fields are actually queried together; don't include a
+  field in the index "for completeness" if it's not filtered on in every
+  relevant query — unused fields grow the index without helping lookups.
+  Consider filtering in application code instead if the field rarely narrows
+  the result set.
 - **Critical verification checks in scripts must exit non-zero on failure**, not
   just warn — a warning is invisible to automation. In a multi-step installer,
   put the verification last and let earlier successful steps stay installed
