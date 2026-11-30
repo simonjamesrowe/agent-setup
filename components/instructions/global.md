@@ -179,6 +179,12 @@ org (the simonrowe.dev monorepo and its satellites). Ignore it in other repos.
   exception type and operation path only (e.g. "JsonParseException from
   /api/v1/project"); log full exception details separately. Add a test
   asserting exception bodies never leak into the response payload.
+- **Avoid time-bounded filters in batch processing that must support
+  re-configuration** (e.g. theme list updates, rule changes). A pre-filter
+  that excludes already-processed items breaks full reprocessing when the
+  configuration changes — reconfiguration requires reprocessing the entire
+  dataset, not just new items. Defer that optimization until actual scale
+  demonstrates the need.
 
 ## Git conventions (this org)
 
